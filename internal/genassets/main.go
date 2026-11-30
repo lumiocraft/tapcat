@@ -12,7 +12,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/botyoiu852/lumio-tapcat/internal/cat"
+	"github.com/lumiocraft/lumio-tapcat/internal/cat"
 )
 
 func must(err error) {

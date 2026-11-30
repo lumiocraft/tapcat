@@ -1,6 +1,6 @@
 package overlay
 
-import "github.com/botyoiu852/lumio-tapcat/internal/cat"
+import "github.com/lumiocraft/lumio-tapcat/internal/cat"
 
 // sideOf maps a Windows virtual-key code to the paw that should tap.
 // Only this coarse left/right/both answer is used; the key itself is never

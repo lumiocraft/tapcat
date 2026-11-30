@@ -7,7 +7,7 @@ import (
 	"image/color"
 	"os"
 
-	"github.com/botyoiu852/lumio-tapcat/internal/cat"
+	"github.com/lumiocraft/lumio-tapcat/internal/cat"
 )
 
 var version = "1.0.0"
