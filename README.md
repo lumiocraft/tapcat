@@ -1,0 +1,103 @@
+<p align="center">
+  <img src="assets/demo.gif" alt="Lumio TapCat: a small cat taps along with typing" width="275">
+</p>
+
+<h1 align="center">Lumio TapCat</h1>
+
+<p align="center">
+  A tiny cat that sits on your desktop and taps along while you type.<br>
+  Cute, light and quiet. Windows 10 and 11. Free and open source (MIT).
+</p>
+
+<p align="center">
+  <a href="../../releases/latest"><b>Download for Windows</b></a>
+  &nbsp;|&nbsp;
+  <a href="#how-it-works">How it works</a>
+  &nbsp;|&nbsp;
+  <a href="#build-it-yourself">Build it yourself</a>
+</p>
+
+---
+
+## What it does
+
+- The cat sits above your taskbar, always on top, and never gets in the way. Clicks pass straight through the empty space around it.
+- Every key you press makes a paw tap. Left-hand keys use the left paw, right-hand keys use the right paw, space uses both.
+- Type fast and it gets happy. Keep going and hearts float up.
+- Stop typing and it gets sleepy, then naps with little Zs after 45 seconds. Press any key and it wakes up surprised.
+- Click the cat to pet it. Drag it anywhere you like. It remembers where you left it.
+
+<p align="center"><img src="assets/poses.png" alt="Idle, tapping, happy and sleeping" width="760"></p>
+
+## Install
+
+1. Open the [latest release](../../releases/latest) and download `LumioTapCat-1.0.0-windows-x64.zip`.
+2. Unzip it anywhere and double-click `lumio-tapcat.exe`.
+3. The cat appears bottom right, and a small cat icon appears in the tray.
+
+No installer, no admin rights, no background services, no network access.
+
+> Windows SmartScreen may say "Windows protected your PC" because the file is new and not code-signed. Choose **More info**, then **Run anyway**. If you prefer, [build it yourself](#build-it-yourself) in about 10 seconds.
+
+## Use it
+
+| Action | What happens |
+| --- | --- |
+| Type | The cat taps along |
+| Click the cat | Pets it (hearts) |
+| Drag the cat | Moves it, position is saved |
+| Right-click the cat or the tray icon | Menu: Pause, Size (Tiny, Small, Medium, Large), Start with Windows, Lumio on GitHub, Quit |
+
+Command line (all optional): `lumio-tapcat.exe --scale 1.4` picks a size for this run, `--export-gif cat.gif` writes a demo animation, `--version` prints the version.
+
+Settings live in `%AppData%\Lumio\TapCat\config.json`.
+
+## Privacy
+
+TapCat has to see key presses to tap along, so it uses the standard Windows low-level keyboard hook. Here is exactly what it does with them:
+
+- It only works out which half of the keyboard a key is on (left, right or space). That is in [`internal/overlay/keys_windows.go`](internal/overlay/keys_windows.go).
+- It never stores, logs or sends which key you pressed. The only thing counted is how many presses happened, in memory.
+- It makes no network connections at all. There is no telemetry and no update checker.
+
+Because keyboard hooks are also used by keyloggers, some antivirus tools can be suspicious of any program that uses one. The whole source is small enough to read in an evening, or you can build the exe yourself.
+
+## How it works
+
+- The cat is drawn with a small vector renderer (anti-aliased, 220 x 190 design units, scaled to the size you pick). Frames are rendered only when something moves.
+- The window is a transparent layered Win32 window that is always on top and does not take focus.
+- Everything is plain Go with direct Win32 calls: no cgo, no GUI toolkit, no web view. The exe is about 2.7 MB. A frame takes under a millisecond to draw, and the cat only redraws about 15 times a second when idle (it speeds up while you type).
+- Animation logic is separate from the Windows code (`internal/cat`) and has unit tests.
+
+## Build it yourself
+
+You need [Go](https://go.dev/dl/) 1.22 or newer.
+
+```sh
+git clone https://github.com/botyoiu852/lumio-tapcat.git
+cd lumio-tapcat
+./build.sh          # Linux, macOS or Git Bash
+# or on Windows PowerShell:
+./build.ps1
+```
+
+This writes `dist/LumioTapCat-1.0.0-windows-x64.zip`. Run the tests with `go test ./...`. Regenerate the README images and icon with `go run ./internal/genassets`.
+
+## Status and roadmap
+
+- Windows 10/11 (64-bit): supported.
+- macOS and Linux: planned. The cat and animation are already cross-platform, only the overlay window and key hook need a port. On those systems you can already run `--export-gif` to preview the cat.
+- Ideas: more cat colours, a dog, sounds (off by default), a typing speed counter.
+
+Ideas and bug reports are welcome in [Issues](../../issues).
+
+## Credits and license
+
+MIT licensed, see [LICENSE](LICENSE). Third-party modules are listed in [NOTICE.md](NOTICE.md). The cat is original art drawn in code by this project.
+
+<p align="center">
+  Made by <b>Lumio</b>: small, cute things for your desktop.<br>
+  <a href="https://payhip.com/lumiodigitalshop">Payhip</a> &middot;
+  <a href="https://www.redbubble.com/people/LumioDesignsCo/shop">Redbubble</a> &middot;
+  <a href="https://ko-fi.com/lumiostudio">Ko-fi</a>
+</p>
