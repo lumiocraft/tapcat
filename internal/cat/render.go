@@ -19,20 +19,20 @@ const (
 
 // Lumio palette.
 var (
-	cOutline = color.RGBA{0x4a, 0x34, 0x45, 0xff}
+	cOutline = color.RGBA{0x45, 0x3b, 0x31, 0xff}
 	cFur     = color.RGBA{0xff, 0xf1, 0xdc, 0xff}
 	cOrange  = color.RGBA{0xff, 0xb2, 0x70, 0xff}
 	cStripe  = color.RGBA{0xf2, 0x93, 0x4c, 0xff}
 	cPink    = color.RGBA{0xff, 0xb3, 0xc7, 0xff}
 	cNose    = color.RGBA{0xff, 0x8f, 0xa3, 0xff}
-	cEye     = color.RGBA{0x3a, 0x2a, 0x3a, 0xff}
+	cEye     = color.RGBA{0x3a, 0x2f, 0x2a, 0xff}
 	cWhite   = color.RGBA{0xff, 0xff, 0xff, 0xff}
-	cKbBody  = color.RGBA{0x6f, 0x4f, 0xe8, 0xff}
-	cKbDark  = color.RGBA{0x4d, 0x35, 0xb0, 0xff}
-	cKey     = color.RGBA{0xf3, 0xee, 0xff, 0xff}
+	cKbBody  = color.RGBA{0xe0, 0x78, 0x56, 0xff}
+	cKbDark  = color.RGBA{0xb3, 0x55, 0x2f, 0xff}
+	cKey     = color.RGBA{0xf5, 0xf1, 0xe8, 0xff}
 	cKeyLit  = color.RGBA{0xff, 0xc9, 0x4d, 0xff}
 	cHeart   = color.RGBA{0xff, 0x6b, 0x9a, 0xff}
-	cZ       = color.RGBA{0x8a, 0x6f, 0xf0, 0xff}
+	cZ       = color.RGBA{0xe0, 0x78, 0x56, 0xff}
 )
 
 // Mood selects the facial expression.
@@ -57,8 +57,8 @@ type Floaty struct {
 type Pose struct {
 	PawL, PawR float64 // 0 up .. 1 pressed
 	KeyL, KeyR int     // lit key index under each paw, -1 for none
-	KeyLGlow   float64
-	KeyRGlow   float64
+	KeyLLit    float64
+	KeyRLit    float64
 	Tail       float64 // sway, -1..1
 	Blink      float64 // 0 open .. 1 closed
 	Mood       Mood
@@ -324,8 +324,8 @@ func (r *Renderer) Render(p Pose) *image.RGBA {
 	}
 
 	// Cheeks.
-	r.ellipse(hx-33, hy+9, 8, 5, withAlpha(cNose, 0.5))
-	r.ellipse(hx+33, hy+9, 8, 5, withAlpha(cNose, 0.5))
+	r.ellipse(hx-33, hy+9, 8, 5, color.RGBA{0xff, 0xd1, 0xda, 0xff})
+	r.ellipse(hx+33, hy+9, 8, 5, color.RGBA{0xff, 0xd1, 0xda, 0xff})
 
 	// Eyes.
 	ey := hy + 2
@@ -373,11 +373,11 @@ func (r *Renderer) Render(p Pose) *image.RGBA {
 	for i := 0; i < kbRows*kbCols; i++ {
 		x, y, w, h := keyRect(i)
 		c := cKey
-		if i == p.KeyL && p.KeyLGlow > 0.02 {
-			c = mix(cKey, cKeyLit, p.KeyLGlow)
+		if i == p.KeyL && p.KeyLLit > 0.02 {
+			c = mix(cKey, cKeyLit, p.KeyLLit)
 		}
-		if i == p.KeyR && p.KeyRGlow > 0.02 {
-			c = mix(cKey, cKeyLit, p.KeyRGlow)
+		if i == p.KeyR && p.KeyRLit > 0.02 {
+			c = mix(cKey, cKeyLit, p.KeyRLit)
 		}
 		r.roundRect(x, y, w, h, 2.5, c)
 	}

@@ -68,7 +68,7 @@ func (m *Model) Asleep() bool { return m.pose.Mood == MoodAsleep }
 func (m *Model) Busy() bool {
 	p := m.pose
 	return p.PawL > 0.02 || p.PawR > 0.02 || m.pawLTarget > 0 || m.pawRTarget > 0 ||
-		p.Bob > 0.02 || math.Abs(p.Lean) > 0.02 || len(p.Hearts) > 0 || p.KeyLGlow > 0.03 || p.KeyRGlow > 0.03 ||
+		p.Bob > 0.02 || math.Abs(p.Lean) > 0.02 || len(p.Hearts) > 0 || p.KeyLLit > 0.03 || p.KeyRLit > 0.03 ||
 		m.surprise > 0 || m.petT > 0 || m.blinkT >= 0
 }
 
@@ -134,13 +134,13 @@ func (m *Model) OnKey(side Side) {
 func (m *Model) pressL() {
 	m.pawLTarget, m.pawLHold = 1, minDown
 	m.pose.KeyL = m.rng.Intn(kbRows)*kbCols + 1 + m.rng.Intn(4)
-	m.pose.KeyLGlow = 1
+	m.pose.KeyLLit = 1
 }
 
 func (m *Model) pressR() {
 	m.pawRTarget, m.pawRHold = 1, minDown
 	m.pose.KeyR = m.rng.Intn(kbRows)*kbCols + 5 + m.rng.Intn(4)
-	m.pose.KeyRGlow = 1
+	m.pose.KeyRLit = 1
 }
 
 func (m *Model) spawnHeart() {
@@ -201,8 +201,8 @@ func (m *Model) Update(dt float64) {
 	if p.PawR < 0.005 && m.pawRTarget == 0 {
 		p.PawR = 0
 	}
-	p.KeyLGlow = approach(p.KeyLGlow, 0, 7, dt)
-	p.KeyRGlow = approach(p.KeyRGlow, 0, 7, dt)
+	p.KeyLLit = approach(p.KeyLLit, 0, 7, dt)
+	p.KeyRLit = approach(p.KeyRLit, 0, 7, dt)
 	p.Bob = approach(p.Bob, 0, 11, dt)
 	p.Lean = approach(p.Lean, 0, 9, dt)
 

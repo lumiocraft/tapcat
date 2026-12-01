@@ -34,7 +34,7 @@ func main() {
 	// 1. Demo GIF.
 	f, err := os.Create("assets/demo.gif")
 	must(err)
-	must(cat.WriteGIF(f, cat.DemoFrames(1.25, color.RGBA{0xf6, 0xf2, 0xff, 0xff}), 4))
+	must(cat.WriteGIF(f, cat.DemoFrames(1.25, color.RGBA{0xf5, 0xf1, 0xe8, 0xff}), 4))
 	f.Close()
 
 	// 2. Poses sheet.
@@ -58,7 +58,7 @@ func main() {
 	poses = append(poses, p)
 	w, h := r.W, r.H
 	sheet := image.NewRGBA(image.Rect(0, 0, w*4, h))
-	draw.Draw(sheet, sheet.Bounds(), &image.Uniform{color.RGBA{0xf6, 0xf2, 0xff, 0xff}}, image.Point{}, draw.Src)
+	draw.Draw(sheet, sheet.Bounds(), &image.Uniform{color.RGBA{0xf5, 0xf1, 0xe8, 0xff}}, image.Point{}, draw.Src)
 	for i, pp := range poses {
 		img := r.Render(pp)
 		draw.Draw(sheet, image.Rect(i*w, 0, (i+1)*w, h), img, image.Point{}, draw.Over)
@@ -68,7 +68,7 @@ func main() {
 	// 3. Avatar (profile picture suggestion): cat face on a Lumio violet tile.
 	const A = 512
 	av := image.NewRGBA(image.Rect(0, 0, A, A))
-	draw.Draw(av, av.Bounds(), &image.Uniform{color.RGBA{0x5b, 0x3f, 0xd1, 0xff}}, image.Point{}, draw.Src)
+	draw.Draw(av, av.Bounds(), &image.Uniform{color.RGBA{0xe0, 0x78, 0x56, 0xff}}, image.Point{}, draw.Src)
 	face := cat.Icon(360)
 	draw.Draw(av, image.Rect(76, 96, 76+360, 96+360), face, image.Point{}, draw.Over)
 	savePNG("assets/lumio-avatar.png", av)

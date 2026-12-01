@@ -88,7 +88,7 @@ func palette(bg color.RGBA) color.Palette {
 				}
 			}
 		}
-		// Blends between key lit and key colour (key glow).
+		// Blends between key lit and key colour (key press flash).
 		for i := 1; i < 6 && len(palCache) < 256; i++ {
 			palCache = append(palCache, mix(cKey, cKeyLit, float64(i)/6))
 		}

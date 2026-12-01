@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1
+
+- Warm palette restyle: the keyboard is coral and clay instead of violet, keys are cream, Z letters are coral, outlines warm brown (no blue, violet or cyan hues).
+- Cheek blush is a solid fill, not a translucent overlay. The key-press flash is a solid lit key; the source names it KeyLLit/KeyRLit, not glow.
+- Regenerated README images, avatar and icon with the real renderer on a warm cream background; rebuilt the embedded Windows icon resource.
+
 ## 1.0.0
 
 - First release. A cat that taps along with your typing: left paw for left-hand keys, right paw for right-hand keys, both paws for space.

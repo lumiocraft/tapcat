@@ -37,7 +37,7 @@
 
 ## Install
 
-1. Open the [latest release](../../releases/latest) and download `LumioTapCat-1.0.0-windows-x64.zip`.
+1. Open the [latest release](../../releases/latest) and download `LumioTapCat-1.0.1-windows-x64.zip`.
 2. Unzip it anywhere and double-click `lumio-tapcat.exe`.
 3. The cat appears bottom right, and a small cat icon appears in the tray.
 
@@ -92,7 +92,7 @@ cd lumio-tapcat
 ./build.ps1
 ```
 
-This writes `dist/LumioTapCat-1.0.0-windows-x64.zip`. Run the tests with `go test ./...`. Regenerate the README images and icon with `go run ./internal/genassets`.
+This writes `dist/LumioTapCat-1.0.1-windows-x64.zip`. Run the tests with `go test ./...`. Regenerate the README images and icon with `go run ./internal/genassets`.
 
 ## Status and roadmap
 
