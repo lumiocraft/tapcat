@@ -6,8 +6,8 @@
 
 <p align="center">
   <a href="https://github.com/lumiocraft/lumio-tapcat/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/lumio-tapcat/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/lumiocraft/lumio-tapcat" alt="License"></a>
-  <a href="https://github.com/lumiocraft/lumio-tapcat/releases/latest"><img src="https://img.shields.io/github/v/release/lumiocraft/lumio-tapcat" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/lumiocraft/lumio-tapcat?color=555555" alt="License"></a>
+  <a href="https://github.com/lumiocraft/lumio-tapcat/releases/latest"><img src="https://img.shields.io/github/v/release/lumiocraft/lumio-tapcat?color=555555" alt="Release"></a>
 </p>
 
 <p align="center">
