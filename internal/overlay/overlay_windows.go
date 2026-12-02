@@ -20,6 +20,7 @@ import (
 	"golang.org/x/sys/windows/registry"
 
 	"github.com/lumiocraft/tapcat/internal/cat"
+	"github.com/lumiocraft/tapcat/internal/migrate"
 )
 
 var (
@@ -126,11 +127,12 @@ const (
 	idQuit     = 4
 	idSizeBase = 10
 
-	trayMsg    = wmApp + 1
-	timerID    = 1
-	runKeyPath = `Software\Microsoft\Windows\CurrentVersion\Run`
-	runValue   = "LumioTapCat"
-	repoURL    = "https://github.com/lumiocraft/tapcat"
+	trayMsg     = wmApp + 1
+	timerID     = 1
+	runKeyPath  = `Software\Microsoft\Windows\CurrentVersion\Run`
+	runValue    = "TapCat"
+	oldRunValue = "LumioTapCat"
+	repoURL     = "https://github.com/lumiocraft/tapcat"
 )
 
 var hwndTopmost = ^uintptr(0) // HWND_TOPMOST (-1)
@@ -200,7 +202,7 @@ type notifyIconData struct {
 	BalloonIcon     uintptr
 }
 
-// Config is stored in %AppData%\Lumio\TapCat\config.json.
+// Config is stored in %AppData%\TapCat\config.json.
 type Config struct {
 	X, Y  int32
 	Scale float64
@@ -243,10 +245,21 @@ func cfgPath() string {
 	if err != nil {
 		dir = os.TempDir()
 	}
+	return filepath.Join(dir, "TapCat", "config.json")
+}
+
+// oldCfgPath is where versions before the rename kept the settings.
+func oldCfgPath() string {
+	dir, err := os.UserConfigDir()
+	if err != nil {
+		dir = os.TempDir()
+	}
 	return filepath.Join(dir, "Lumio", "TapCat", "config.json")
 }
 
 func (a *app) loadConfig() {
+	migrateAutorun()
+	_, _ = migrate.CopyOnce(oldCfgPath(), cfgPath())
 	a.cfg = Config{Scale: 1.0}
 	if b, err := os.ReadFile(cfgPath()); err == nil {
 		_ = json.Unmarshal(b, &a.cfg)
@@ -272,7 +285,7 @@ func Run(version string, scale float64) error {
 	defer runtime.UnlockOSThread()
 
 	pSetProcessDPIAware.Call()
-	name := u16(`Local\LumioTapCatSingleton`)
+	name := u16(`Local\TapCatSingleton`)
 	h, _, err := pCreateMutex.Call(0, 0, uintptr(unsafe.Pointer(name)))
 	if h == 0 {
 		return fmt.Errorf("mutex: %w", err)
@@ -292,7 +305,7 @@ func Run(version string, scale float64) error {
 
 	inst, _, _ := pGetModuleHandle.Call(0)
 	cur, _, _ := pLoadCursor.Call(0, 32649)
-	cls := u16("LumioTapCatWindow")
+	cls := u16("TapCatWindow")
 	wc := wndClassEx{Size: uint32(unsafe.Sizeof(wndClassEx{})), WndProc: syscall.NewCallback(wndProc), Instance: inst, Cursor: cur, ClassName: cls}
 	if r, _, e := pRegisterClassEx.Call(uintptr(unsafe.Pointer(&wc))); r == 0 {
 		return fmt.Errorf("RegisterClassEx: %w", e)
@@ -531,9 +544,11 @@ func (a *app) setAutorun(on bool) {
 	if on {
 		if exe, err := os.Executable(); err == nil {
 			_ = k.SetStringValue(runValue, `"`+exe+`"`)
+			_ = k.DeleteValue(oldRunValue)
 		}
 	} else {
 		_ = k.DeleteValue(runValue)
+		_ = k.DeleteValue(oldRunValue)
 	}
 }
 
@@ -663,4 +678,19 @@ func makeIcon(img *image.RGBA) uintptr {
 	pDeleteObject.Call(color)
 	pDeleteObject.Call(mask)
 	return icon
+}
+
+// migrateAutorun copies the startup entry of older versions (the old value
+// name) to the new name once. It never overwrites the new value and leaves
+// the old one in place; switching Start with Windows off or on removes it.
+func migrateAutorun() {
+	k, err := registry.OpenKey(registry.CURRENT_USER, runKeyPath, registry.QUERY_VALUE|registry.SET_VALUE)
+	if err != nil {
+		return
+	}
+	defer k.Close()
+	_, _ = migrate.CopyValueOnce(
+		func(n string) (string, bool) { v, _, err := k.GetStringValue(n); return v, err == nil },
+		func(n, v string) error { return k.SetStringValue(n, v) },
+		oldRunValue, runValue)
 }

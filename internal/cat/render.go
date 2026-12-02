@@ -17,7 +17,7 @@ const (
 	BaseH = 190
 )
 
-// Lumio palette.
+// Warm palette.
 var (
 	cOutline = color.RGBA{0x45, 0x3b, 0x31, 0xff}
 	cFur     = color.RGBA{0xff, 0xf1, 0xdc, 0xff}

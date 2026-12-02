@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Settings folder, startup entry and internal names no longer carry the Lumio prefix. Existing settings and the startup entry are copied once on first start (never overwritten, old copy left in place).
+
 ## 1.0.1
 
 - Warm palette restyle: the keyboard is coral and clay instead of violet, keys are cream, Z letters are coral, outlines warm brown (no blue, violet or cyan hues).

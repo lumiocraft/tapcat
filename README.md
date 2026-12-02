@@ -56,11 +56,11 @@ No installer, no admin rights, no background services, no network access.
 
 Command line (all optional): `tapcat.exe --scale 1.4` picks a size for this run, `--export-gif cat.gif` writes a demo animation, `--version` prints the version.
 
-Settings live in `%AppData%\Lumio\TapCat\config.json`.
+Settings live in `%AppData%\TapCat\config.json`.
 
 ## Uninstall
 
-TapCat is a portable app, so there is nothing to run. Right-click it (or its tray icon) and, if **Start with Windows** is ticked, untick it first: that deletes the `LumioTapCat` value it wrote under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`. Then choose **Quit** and delete the folder you extracted. Deleting the exe first leaves the startup entry pointing at a missing file; re-download, tick and untick once, or delete that value in Task Manager > Startup apps. To remove saved settings too, delete `%AppData%\Lumio\TapCat`. That is optional, and keeping it restores your settings if you reinstall.
+TapCat is a portable app, so there is nothing to run. Right-click it (or its tray icon) and, if **Start with Windows** is ticked, untick it first: that deletes the `TapCat` value it wrote under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`. Then choose **Quit** and delete the folder you extracted. Deleting the exe first leaves the startup entry pointing at a missing file; re-download, tick and untick once, or delete that value in Task Manager > Startup apps. To remove saved settings too, delete `%AppData%\TapCat`. That is optional, and keeping it restores your settings if you reinstall.
 
 ## Privacy
 
@@ -69,7 +69,7 @@ TapCat has to see key presses to tap along, so it uses the standard Windows low-
 - It only works out which half of the keyboard a key is on (left, right or space). That is in [`internal/overlay/keys_windows.go`](internal/overlay/keys_windows.go).
 - It never stores, logs or sends which key you pressed. The only thing counted is how many presses happened, in memory.
 - It makes no network connections at all. There is no telemetry and no update checker.
-- The only file it reads or writes is its own settings file, `%AppData%\Lumio\TapCat\config.json`. If you tick Start with Windows it also adds a `LumioTapCat` startup entry for your user (a registry value, not a file), which unticking removes.
+- The only file it reads or writes is its own settings file, `%AppData%\TapCat\config.json`. If you tick Start with Windows it also adds a `TapCat` startup entry for your user (a registry value, not a file), which unticking removes.
 
 Because keyboard hooks are also used by keyloggers, some antivirus tools can be suspicious of any program that uses one. The whole source is small enough to read in an evening, or you can build the exe yourself.
 
@@ -105,3 +105,8 @@ Ideas and bug reports are welcome in [Issues](../../issues).
 ## Credits and license
 
 MIT licensed, see [LICENSE](LICENSE). Third-party modules are listed in [NOTICE.md](NOTICE.md). The cat is original art drawn in code by this project.
+
+## Upgrading from an older version
+
+Versions before this rename kept their settings in `%AppData%\Lumio\TapCat` and a startup entry named `LumioTapCat`. On first start the settings are copied to `%AppData%\TapCat` and the startup entry is copied to `TapCat`. Nothing is overwritten and the old settings folder is left in place, so you can delete it once you are happy.
+
