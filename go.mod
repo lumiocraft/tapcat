@@ -1,4 +1,4 @@
-module github.com/lumiocraft/lumio-tapcat
+module github.com/lumiocraft/tapcat
 
 go 1.26.6
 

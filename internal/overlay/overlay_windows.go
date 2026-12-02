@@ -19,7 +19,7 @@ import (
 	"golang.org/x/sys/windows"
 	"golang.org/x/sys/windows/registry"
 
-	"github.com/lumiocraft/lumio-tapcat/internal/cat"
+	"github.com/lumiocraft/tapcat/internal/cat"
 )
 
 var (
@@ -130,7 +130,7 @@ const (
 	timerID    = 1
 	runKeyPath = `Software\Microsoft\Windows\CurrentVersion\Run`
 	runValue   = "LumioTapCat"
-	repoURL    = "https://github.com/lumiocraft/lumio-tapcat"
+	repoURL    = "https://github.com/lumiocraft/tapcat"
 )
 
 var hwndTopmost = ^uintptr(0) // HWND_TOPMOST (-1)

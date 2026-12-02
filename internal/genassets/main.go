@@ -12,7 +12,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/lumiocraft/lumio-tapcat/internal/cat"
+	"github.com/lumiocraft/tapcat/internal/cat"
 )
 
 func must(err error) {
@@ -98,5 +98,5 @@ func main() {
 	for _, b := range blobs {
 		ico.Write(b)
 	}
-	must(os.WriteFile("assets/lumio-tapcat.ico", ico.Bytes(), 0o644))
+	must(os.WriteFile("assets/tapcat.ico", ico.Bytes(), 0o644))
 }

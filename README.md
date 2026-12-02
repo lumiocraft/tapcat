@@ -5,9 +5,9 @@
 <h1 align="center">Lumio TapCat</h1>
 
 <p align="center">
-  <a href="https://github.com/lumiocraft/lumio-tapcat/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/lumio-tapcat/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/lumiocraft/lumio-tapcat?color=555555" alt="License"></a>
-  <a href="https://github.com/lumiocraft/lumio-tapcat/releases/latest"><img src="https://img.shields.io/github/v/release/lumiocraft/lumio-tapcat?color=555555" alt="Release"></a>
+  <a href="https://github.com/lumiocraft/tapcat/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/tapcat/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/lumiocraft/tapcat?color=555555" alt="License"></a>
+  <a href="https://github.com/lumiocraft/tapcat/releases/latest"><img src="https://img.shields.io/github/v/release/lumiocraft/tapcat?color=555555" alt="Release"></a>
 </p>
 
 <p align="center">
@@ -38,7 +38,7 @@
 ## Install
 
 1. Open the [latest release](../../releases/latest) and download `LumioTapCat-1.0.1-windows-x64.zip`.
-2. Unzip it anywhere and double-click `lumio-tapcat.exe`.
+2. Unzip it anywhere and double-click `tapcat.exe`.
 3. The cat appears bottom right, and a small cat icon appears in the tray.
 
 No installer, no admin rights, no background services, no network access.
@@ -54,7 +54,7 @@ No installer, no admin rights, no background services, no network access.
 | Drag the cat | Moves it, position is saved |
 | Right-click the cat or the tray icon | Menu: Pause, Size (Tiny, Small, Medium, Large), Start with Windows, Lumio on GitHub, Quit |
 
-Command line (all optional): `lumio-tapcat.exe --scale 1.4` picks a size for this run, `--export-gif cat.gif` writes a demo animation, `--version` prints the version.
+Command line (all optional): `tapcat.exe --scale 1.4` picks a size for this run, `--export-gif cat.gif` writes a demo animation, `--version` prints the version.
 
 Settings live in `%AppData%\Lumio\TapCat\config.json`.
 
@@ -85,8 +85,8 @@ Because keyboard hooks are also used by keyloggers, some antivirus tools can be 
 You need [Go](https://go.dev/dl/) 1.22 or newer.
 
 ```sh
-git clone https://github.com/lumiocraft/lumio-tapcat.git
-cd lumio-tapcat
+git clone https://github.com/lumiocraft/tapcat.git
+cd tapcat
 ./build.sh          # Linux, macOS or Git Bash
 # or on Windows PowerShell:
 ./build.ps1

@@ -3,7 +3,7 @@
 set -eu
 VERSION="${1:-1.0.1}"
 mkdir -p dist
-GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H=windowsgui -X main.version=$VERSION" -o dist/lumio-tapcat.exe .
+GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H=windowsgui -X main.version=$VERSION" -o dist/tapcat.exe .
 cp LICENSE README.md dist/
-(cd dist && zip -q "LumioTapCat-$VERSION-windows-x64.zip" lumio-tapcat.exe LICENSE README.md)
+(cd dist && zip -q "LumioTapCat-$VERSION-windows-x64.zip" tapcat.exe LICENSE README.md)
 echo "built dist/LumioTapCat-$VERSION-windows-x64.zip"

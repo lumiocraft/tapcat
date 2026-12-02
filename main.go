@@ -7,7 +7,7 @@ import (
 	"image/color"
 	"os"
 
-	"github.com/lumiocraft/lumio-tapcat/internal/cat"
+	"github.com/lumiocraft/tapcat/internal/cat"
 )
 
 var version = "1.0.1"
@@ -42,7 +42,7 @@ func main() {
 		return
 	}
 	if err := run(*scale); err != nil {
-		fmt.Fprintln(os.Stderr, "lumio-tapcat:", err)
+		fmt.Fprintln(os.Stderr, "tapcat:", err)
 		os.Exit(1)
 	}
 }
