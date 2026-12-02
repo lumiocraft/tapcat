@@ -4,5 +4,5 @@ New-Item -ItemType Directory -Force dist | Out-Null
 $env:GOOS = "windows"; $env:GOARCH = "amd64"
 go build -trimpath -ldflags "-s -w -H=windowsgui -X main.version=$Version" -o dist/tapcat.exe .
 Copy-Item LICENSE, README.md dist/
-Compress-Archive -Force -Path dist/tapcat.exe, dist/LICENSE, dist/README.md -DestinationPath "dist/LumioTapCat-$Version-windows-x64.zip"
-Write-Host "built dist/LumioTapCat-$Version-windows-x64.zip"
+Compress-Archive -Force -Path dist/tapcat.exe, dist/LICENSE, dist/README.md -DestinationPath "dist/tapcat-$Version-windows-x64.zip"
+Write-Host "built dist/tapcat-$Version-windows-x64.zip"

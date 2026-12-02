@@ -298,7 +298,7 @@ func Run(version string, scale float64) error {
 		return fmt.Errorf("RegisterClassEx: %w", e)
 	}
 	hwnd, _, e := pCreateWindowEx.Call(wsExLayered|wsExTopmost|wsExToolWindow|wsExNoActivate,
-		uintptr(unsafe.Pointer(cls)), uintptr(unsafe.Pointer(u16("Lumio TapCat"))), wsPopup,
+		uintptr(unsafe.Pointer(cls)), uintptr(unsafe.Pointer(u16("TapCat"))), wsPopup,
 		0, 0, uintptr(a.rend.W), uintptr(a.rend.H), 0, 0, inst, 0)
 	if hwnd == 0 {
 		return fmt.Errorf("CreateWindowEx: %w", e)
@@ -543,7 +543,7 @@ func (a *app) showMenu() {
 	add := func(m uintptr, flags uintptr, id uintptr, text string) {
 		pAppendMenu.Call(m, flags, id, uintptr(unsafe.Pointer(u16(text))))
 	}
-	add(menu, mfString|mfGrayed, 0, "Lumio TapCat "+a.version)
+	add(menu, mfString|mfGrayed, 0, "TapCat "+a.version)
 	add(menu, mfSeparator, 0, "")
 	f := uintptr(mfString)
 	if a.paused {
@@ -563,7 +563,7 @@ func (a *app) showMenu() {
 		f |= mfChecked
 	}
 	add(menu, f, idAutorun, "Start with Windows")
-	add(menu, mfString, idGitHub, "Lumio on GitHub")
+	add(menu, mfString, idGitHub, "TapCat on GitHub")
 	add(menu, mfSeparator, 0, "")
 	add(menu, mfString, idQuit, "Quit")
 
@@ -620,7 +620,7 @@ func (a *app) resize(scale float64) {
 func (a *app) trayData() notifyIconData {
 	nd := notifyIconData{Hwnd: a.hwnd, ID: 1, Flags: nifMessage | nifIcon | nifTip, CallbackMessage: trayMsg, Icon: a.icon}
 	nd.Size = uint32(unsafe.Sizeof(nd))
-	tip, _ := windows.UTF16FromString("Lumio TapCat")
+	tip, _ := windows.UTF16FromString("TapCat")
 	copy(nd.Tip[:], tip)
 	return nd
 }

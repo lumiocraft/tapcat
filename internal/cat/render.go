@@ -1,4 +1,4 @@
-// Package cat contains the platform independent part of Lumio TapCat:
+// Package cat contains the platform independent part of TapCat:
 // the animation state machine and the vector renderer for the cat.
 package cat
 

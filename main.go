@@ -1,4 +1,4 @@
-// Lumio TapCat: a tiny cat that taps along with your typing.
+// TapCat: a tiny cat that taps along with your typing.
 package main
 
 import (
@@ -20,7 +20,7 @@ func main() {
 	)
 	flag.Parse()
 	if *showVer {
-		fmt.Println("Lumio TapCat", version)
+		fmt.Println("TapCat", version)
 		return
 	}
 	if *gifOut != "" {

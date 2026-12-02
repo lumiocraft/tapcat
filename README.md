@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/demo.gif" alt="Lumio TapCat: a small cat taps along with typing" width="275">
+  <img src="assets/demo.gif" alt="TapCat: a small cat taps along with typing" width="275">
 </p>
 
-<h1 align="center">Lumio TapCat</h1>
+<h1 align="center">TapCat</h1>
 
 <p align="center">
   <a href="https://github.com/lumiocraft/tapcat/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/tapcat/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -37,7 +37,7 @@
 
 ## Install
 
-1. Open the [latest release](../../releases/latest) and download `LumioTapCat-1.0.1-windows-x64.zip`.
+1. Open the [latest release](../../releases/latest) and download `tapcat-1.0.1-windows-x64.zip`.
 2. Unzip it anywhere and double-click `tapcat.exe`.
 3. The cat appears bottom right, and a small cat icon appears in the tray.
 
@@ -52,7 +52,7 @@ No installer, no admin rights, no background services, no network access.
 | Type | The cat taps along |
 | Click the cat | Pets it (hearts) |
 | Drag the cat | Moves it, position is saved |
-| Right-click the cat or the tray icon | Menu: Pause, Size (Tiny, Small, Medium, Large), Start with Windows, Lumio on GitHub, Quit |
+| Right-click the cat or the tray icon | Menu: Pause, Size (Tiny, Small, Medium, Large), Start with Windows, TapCat on GitHub, Quit |
 
 Command line (all optional): `tapcat.exe --scale 1.4` picks a size for this run, `--export-gif cat.gif` writes a demo animation, `--version` prints the version.
 
@@ -92,7 +92,7 @@ cd tapcat
 ./build.ps1
 ```
 
-This writes `dist/LumioTapCat-1.0.1-windows-x64.zip`. Run the tests with `go test ./...`. Regenerate the README images and icon with `go run ./internal/genassets`.
+This writes `dist/tapcat-1.0.1-windows-x64.zip`. Run the tests with `go test ./...`. Regenerate the README images and icon with `go run ./internal/genassets`.
 
 ## Status and roadmap
 
@@ -105,10 +105,3 @@ Ideas and bug reports are welcome in [Issues](../../issues).
 ## Credits and license
 
 MIT licensed, see [LICENSE](LICENSE). Third-party modules are listed in [NOTICE.md](NOTICE.md). The cat is original art drawn in code by this project.
-
-<p align="center">
-  Made by <b>Lumio</b>: small, cute things for your desktop.<br>
-  <a href="https://payhip.com/lumiodigitalshop">Payhip</a> &middot;
-  <a href="https://www.redbubble.com/people/LumioDesignsCo/shop">Redbubble</a> &middot;
-  <a href="https://ko-fi.com/lumiostudio">Ko-fi</a>
-</p>
