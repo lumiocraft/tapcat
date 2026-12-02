@@ -110,3 +110,7 @@ MIT licensed, see [LICENSE](LICENSE). Third-party modules are listed in [NOTICE.
 
 Versions before this rename kept their settings in `%AppData%\Lumio\TapCat` and a startup entry named `LumioTapCat`. On first start the settings are copied to `%AppData%\TapCat` and the startup entry is copied to `TapCat`. Nothing is overwritten and the old settings folder is left in place, so you can delete it once you are happy.
 
+
+---
+
+Made by Lumiocraft - https://github.com/lumiocraft
