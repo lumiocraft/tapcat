@@ -65,13 +65,13 @@ func main() {
 	}
 	savePNG("assets/poses.png", sheet)
 
-	// 3. Avatar (profile picture suggestion): cat face on a Lumio violet tile.
+	// 3. Avatar (profile picture suggestion): cat face on a warm ember tile.
 	const A = 512
 	av := image.NewRGBA(image.Rect(0, 0, A, A))
 	draw.Draw(av, av.Bounds(), &image.Uniform{color.RGBA{0xe0, 0x78, 0x56, 0xff}}, image.Point{}, draw.Src)
 	face := cat.Icon(360)
 	draw.Draw(av, image.Rect(76, 96, 76+360, 96+360), face, image.Point{}, draw.Over)
-	savePNG("assets/lumio-avatar.png", av)
+	savePNG("assets/tapcat-avatar.png", av)
 
 	// 4. ICO with PNG-compressed images.
 	sizes := []int{16, 32, 48, 64, 128, 256}
