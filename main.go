@@ -19,6 +19,10 @@ func main() {
 		showVer = flag.Bool("version", false, "print the version and exit")
 	)
 	flag.Parse()
+	if *scale != 0 && (*scale < 0.6 || *scale > 1.4) {
+		fmt.Fprintln(os.Stderr, "tapcat: -scale must be between 0.6 and 1.4 (0 uses your saved size)")
+		os.Exit(2)
+	}
 	if *showVer {
 		fmt.Println("TapCat", version)
 		return
