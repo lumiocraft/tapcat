@@ -92,7 +92,7 @@ cd tapcat
 ./build.ps1
 ```
 
-This writes `dist/tapcat-1.0.1-windows-x64.zip`. Run the tests with `go test ./...`. Regenerate the README images and icon with `go run ./internal/genassets`.
+This writes `dist/tapcat-1.0.2-windows-amd64.zip`. Run the tests with `go test ./...`. Regenerate the README images and icon with `go run ./internal/genassets`.
 
 ## Status and roadmap
 

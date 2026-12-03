@@ -71,7 +71,7 @@ func toPaletted(src *image.RGBA, bg color.RGBA) *image.Paletted {
 
 var palCache color.Palette
 
-// palette is built from the Lumio colours and their anti-aliasing blends, so
+// palette is built from the app's own colours and their anti-aliasing blends, so
 // the flat art keeps its exact colours in a 256 colour GIF.
 func palette(bg color.RGBA) color.Palette {
 	if palCache == nil {

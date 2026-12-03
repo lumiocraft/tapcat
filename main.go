@@ -10,7 +10,7 @@ import (
 	"github.com/lumiocraft/tapcat/internal/cat"
 )
 
-var version = "1.0.1"
+var version = "1.0.2"
 
 func main() {
 	var (
