@@ -37,7 +37,7 @@
 
 ## Install
 
-1. Open the [latest release](../../releases/latest) and download `tapcat-1.0.1-windows-x64.zip`.
+1. Open the [latest release](../../releases/latest) and download `tapcat-1.0.2-windows-amd64.zip`.
 2. Unzip it anywhere and double-click `tapcat.exe`.
 3. The cat appears bottom right, and a small cat icon appears in the tray.
 
